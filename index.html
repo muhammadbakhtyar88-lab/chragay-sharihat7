@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چراگەی شەریعەت | قورئانی پیرۆز</title>
+    
+    <!-- فۆنتە کوردی و عەرەبییەکان -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #f4f7f5;
+            --bg-card: #ffffff;
+            --bg-secondary: #eef3f0;
+            --text-primary: #1a2e26;
+            --text-secondary: #526b60;
+            --accent-green: #0f6b4b;
+            --accent-green-hover: #0a4f37;
+            --accent-gold: #c69738;
+            --accent-gold-light: #f8efd8;
+            --border-color: #dce6e0;
+            --shadow: 0 8px 24px rgba(15, 107, 75, 0.08);
+            --quran-font: 'Amiri Quran', serif;
+            --quran-size: 28px;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0b1512;
+            --bg-card: #12211c;
+            --bg-secondary: #182c25;
+            --text-primary: #e8f1ed;
+            --text-secondary: #98b2a6;
+            --accent-green: #1ea373;
+            --accent-green-hover: #26be87;
+            --accent-gold: #e0b04b;
+            --accent-gold-light: rgba(224, 176, 75, 0.15);
+            --border-color: #213a31;
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 115px;
+            background-image: radial-gradient(var(--accent-gold) 0.6px, transparent 0.6px), radial-gradient(var(--accent-green) 0.6px, var(--bg-main) 0.6px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        header {
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-green), #073b29);
+            border: 2px solid var(--accent-gold);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(198, 151, 56, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            letter-spacing: -0.3px;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease, background 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-pro {
+            background: linear-gradient(135deg, #d4a33b, #b3811e);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(198, 151, 56, 0.35);
+        }
+
+        .btn-pro.active-pro {
+            background: linear-gradient(135deg, #0f6b4b, #1ea373);
+            cursor: default;
+        }
+
+        .btn-theme {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-switcher {
+            max-width: 1360px;
+            margin: 20px auto 0 auto;
+            padding: 0 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .switch-tab {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .switch-tab.active {
+            background: linear-gradient(135deg, var(--accent-green), #094d35);
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 18px auto 24px auto;
+            padding: 0 18px;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active-view {
+            display: block;
+        }
+
+        .texts-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1000px) {
+            .texts-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reciters-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .reciters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+            max-height: 68vh;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        .reciters-grid::-webkit-scrollbar,
+        .scroll-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .reciters-grid::-webkit-scrollbar-thumb,
+        .scroll-list::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 6px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .panel-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .scroll-list {
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .scroll-list .list-item {
+            margin-bottom: 8px;
+        }
+
+        .list-item:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .list-item.selected {
+            background: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        .list-item.selected .sub-info {
+            color: #d8efe6;
+        }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .islamic-num {
+            width: 34px;
+            height: 34px;
+            background: var(--accent-gold-light);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin: 4px;
+        }
+
+        .islamic-num span {
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .list-item.selected .islamic-num {
+            background: var(--accent-gold);
+            color: #fff;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .sub-info {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .badge-free {
+            background: rgba(15, 107, 75, 0.15);
+            color: var(--accent-green);
+        }
+
+        .list-item.selected .badge-free {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .badge-pro {
+            background: linear-gradient(135deg, #d4a33b, #b3811e);
+            color: #fff;
+        }
+
+        .quran-panel {
+            min-height: 70vh;
+        }
+
+        .font-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .font-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .font-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .font-btn.active {
+            background: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-green);
+        }
+
+        .size-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .size-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .surah-banner {
+            text-align: center;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-green), #073d2a);
+            color: #fff;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .surah-banner h2 {
+            font-family: 'Amiri Quran', serif;
+            font-size: 2rem;
+            color: #ffe49e;
+            margin-bottom: 4px;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: var(--quran-font);
+            font-size: 30px;
+            color: var(--accent-gold);
+            margin: 14px 0 22px 0;
+        }
+
+        .quran-text-box {
+            font-family: var(--quran-font);
+            font-size: var(--quran-size);
+            line-height: 2.35;
+            text-align: justify;
+            direction: rtl;
+            padding: 10px 6px;
+        }
+
+        .ayah-end {
+            color: var(--accent-gold);
+            font-family: 'Amiri Quran', serif;
+            margin: 0 6px;
+            font-size: 0.9em;
+        }
+
+        .audio-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 2px solid var(--accent-gold);
+            padding: 12px 24px;
+            box-shadow: 0 -6px 24px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            z-index: 150;
+            flex-wrap: wrap;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+        }
+
+        .reciter-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2px solid var(--accent-gold);
+        }
+
+        audio {
+            flex: 1;
+            min-width: 260px;
+            height: 40px;
+            border-radius: 10px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 26px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: var(--bg-secondary);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-card h3 {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-features {
+            text-align: right;
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .code-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .btn-activate {
+            width: 100%;
+            justify-content: center;
+            background: var(--accent-green);
+            color: #fff;
+            padding: 12px;
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+
+        .divider {
+            margin: 12px 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            justify-content: center;
+            background: #25D366;
+            color: #fff;
+            padding: 12px;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 40px;
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo-box" title="چراگەی شەریعەت">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 12C35.5 14.2 29 22 29 31.5C29 41 35.5 48.8 44 51C39.5 53.5 34 54.5 28.5 53.5C17.5 51.5 10 41 12 30C14 19 24.5 11.5 35.5 13.5C38.5 14 41.5 13.2 44 12Z" fill="#F8EFD8" stroke="#C69738" stroke-width="2.5"/>
+                    <path d="M47 22L48.8 26.2L53.3 26.6L49.9 29.6L50.9 34L47 31.6L43.1 34L44.1 29.6L40.7 26.6L45.2 26.2L47 22Z" fill="#C69738"/>
+                    <path d="M32 38C32 34 35 30 35 30C35 30 38 34 38 38C38 40.2 36.7 42 35 42C33.3 42 32 40.2 32 38Z" fill="#FFCA57"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>چراگەی شەریعەت</h1>
+                <span>✦ قورئانی پیرۆز • خوێندنەوە و گوێگرتن ✦</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button id="proHeaderBtn" class="btn btn-pro" onclick="openProModal()">
+                👑 چالاککردنی Pro
+            </button>
+            <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">
+                🌙 دۆخی تاریک
+            </button>
+        </div>
+    </header>
+
+    <nav class="section-switcher">
+        <button class="switch-tab active" id="tabTexts" onclick="switchMainSection('texts')">
+            📜 بەشی دەقی قورئان و سوڕەتەکان
+        </button>
+        <button class="switch-tab" id="tabReciters" onclick="switchMainSection('reciters')">
+            🎙️ بەشی قورئان خوێنەکان (جیاکراوە)
+        </button>
+    </nav>
+
+    <main class="container">
+        <section id="textsSection" class="view-section active-view">
+            <div class="texts-layout">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">📖 سوڕەتەکان (١١٤)</div>
+                        <span class="sub-info" id="surahCountBadge">١١٤ سوڕەت</span>
+                    </div>
+                    <input type="text" id="surahSearch" class="search-input" placeholder="🔍 گەڕان بۆ ناوی سوڕەت یان ژمارە..." oninput="filterSurahs()">
+                    <div class="scroll-list" id="surahList">
+                        <div class="loader">چاوەڕوان بە...</div>
+                    </div>
+                </div>
+
+                <div class="panel quran-panel">
+                    <div class="font-controls">
+                        <div class="font-buttons">
+                            <button class="font-btn active" id="fontBtn0" onclick="selectFont(0)">
+                                فۆنتی ئەمیری (خۆڕایی)
+                            </button>
+                            <button class="font-btn" id="fontBtn1" onclick="selectFont(1)">
+                                فۆنتی شەهرەزاد <span class="badge badge-pro">PRO</span>
+                            </button>
+                            <button class="font-btn" id="fontBtn2" onclick="selectFont(2)">
+                                فۆنتی نەسخ <span class="badge badge-pro">PRO</span>
+                            </button>
+                        </div>
+
+                        <div class="size-controls">
+                            <button class="size-btn" onclick="changeFontSize(-2)" title="بچووککردنەوەی فۆنت">-</button>
+                            <span class="sub-info" id="fontSizeLabel">28px</span>
+                            <button class="size-btn" onclick="changeFontSize(2)" title="گەورەکردنەوەی فۆنت">+</button>
+                        </div>
+                    </div>
+
+                    <div class="surah-banner">
+                        <h2 id="currentSurahTitle">سُورَةُ ٱلْفَاتِحَةِ</h2>
+                        <div id="currentSurahMeta" style="font-size: 0.85rem; opacity: 0.9;">سوڕەتی ژمارە ١ • مەککییە • ٧ ئایەت</div>
+                    </div>
+
+                    <div id="bismillahBox" class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+                    <div id="quranTextContainer" class="quran-text-box">
+                        <div class="loader">دەقی سوڕەت بار دەکرێت...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recitersSection" class="view-section">
+            <div class="reciters-layout">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">🎙️ لیستی قورئان خوێنەکان (٦٠)</div>
+                        <span class="sub-info">٤ خۆڕایی • ٥٦ Pro (لەوانە یاسر الدوسري)</span>
+                    </div>
+                    <input type="text" id="reciterSearch" class="search-input" placeholder="🔍 گەڕان بۆ ناوی قورئان خوێن..." oninput="filterReciters()">
+                    <div class="reciters-grid" id="reciterList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="audio-bar">
+        <div class="now-playing">
+            <div class="reciter-avatar">🕌</div>
+            <div>
+                <div id="playerReciterName" style="font-weight: 700; font-size: 0.95rem;">مشاري راشد العفاسي</div>
+                <div id="playerSurahName" class="sub-info">سُورَةُ ٱلْفَاتِحَةِ</div>
+            </div>
+        </div>
+        <audio id="quranAudio" controls preload="none"></audio>
+    </div>
+
+    <div class="modal-overlay" id="proModal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeProModal()">✕</button>
+            <div class="modal-icon">👑</div>
+            <h3>بەشداریکردن لە وەشانی Pro</h3>
+            <p class="sub-info">بە چالاککردنی ئەم بەشە هەموو تایبەتمەندییەکانی چراگەی شەریعەتت بۆ دەکرێتەوە:</p>
+            
+            <div class="modal-features">
+                ✅ کردنەوەی هەر <b>٦٠ قورئان خوێنەکە</b> بە کوالێتی بەرز.<br>
+                ✅ کردنەوەی هەردوو <b>فۆنتە تایبەتەکەی</b> قورئانی پیرۆز.<br>
+                ✅ بەکارهێنانی هەمیشەیی بەبێ سنوور.
+            </div>
+
+            <input type="password" id="proCodeInput" class="code-input" placeholder="کۆدی چالاککردن لێرە بنووسە">
+            <div id="codeError" class="error-msg">❌ کۆدەکە هەڵەیە! تکایە دڵنیابەرەوە یان داوای بکە.</div>
+            <button class="btn btn-activate" onclick="verifyProCode()">🔓 چالاککردنی کۆد</button>
+
+            <div class="divider">کۆدت نییە؟ بۆ کڕین و وەرگرتنی کۆد نامە بنێرە:</div>
+
+            <a href="https://wa.me/9647508475838?text=%D8%B3%D9%84%D8%A7%D9%88%20%D8%A8%DB%95%DA%95%DB%8E%D8%B2%D9%85%D8%8C%20%D8%AF%DB%95%D9%85%DB%95%D9%88%DB%8E%D8%AA%20%DA%A9%DB%86%D8%AF%DB%8C%20Pro%20%D8%A8%DB%86%20%D9%88%DB%8E%D8%A8%D8%B3%D8%A7%DB%8C%D8%AA%DB%8C%20%DA%86%D8%B1%D8%A7%DA%AF%DB%95%DB%8C%20%D8%B4%DB%95%D8%B1%DB%8C%D8%B9%DB%95%D8%AA%20%D8%A8%DA%A9%DA%95%D9%85." target="_blank" class="btn-whatsapp">
+                💬 پەیوەندی بە واتسئاپ (07508475838)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // کۆدی چالاککردنی Pro
+        const PRO_ACTIVATION_CODE = "581204492258723";
+
+        let isProUnlocked = localStorage.getItem('chiragay_pro_status') === 'unlocked';
+        let allSurahs = [];
+        let selectedSurahNumber = 1;
+        let selectedReciterIndex = 0;
+        let currentFontSize = 28;
+
+        const fonts = [
+            { name: "Amiri Quran", css: "'Amiri Quran', serif", pro: false },
+            { name: "Scheherazade New", css: "'Scheherazade New', serif", pro: true },
+            { name: "Noto Naskh Arabic", css: "'Noto Naskh Arabic', serif", pro: true }
+        ];
+
+        const reciters = [
+            // 4 Free Reciters
+            { name: "مشاري راشد العفاسي", server: "https://server8.mp3quran.net/afs/", free: true },
+            { name: "ماهر المعيقلي", server: "https://server12.mp3quran.net/maher/", free: true },
+            { name: "عبدالرحمن السديس", server: "https://server11.mp3quran.net/sds/", free: true },
+            { name: "سعد الغامدي", server: "https://server7.mp3quran.net/s_gmd/", free: true },
+
+            // 56 Pro Reciters (لەوانە ياسر الدوسري بە پارە / PRO)
+            { name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/", free: false },
+            { name: "عبدالباسط عبدالصمد (مرتل)", server: "https://server7.mp3quran.net/basit/", free: false },
+            { name: "عبدالباسط عبدالصمد (مجود)", server: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/", free: false },
+            { name: "محمد صديق المنشاوي (مرتل)", server: "https://server10.mp3quran.net/minsh/", free: false },
+            { name: "محمد صديق المنشاوي (مجود)", server: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/", free: false },
+            { name: "محمود خليل الحصري", server: "https://server13.mp3quran.net/husr/", free: false },
+            { name: "ناصر القطامي", server: "https://server6.mp3quran.net/qtm/", free: false },
+            { name: "أحمد بن علي العجمي", server: "https://server10.mp3quran.net/ajm/", free: false },
+            { name: "فارس عباد", server: "https://server8.mp3quran.net/frs_a/", free: false },
+            { name: "سعود الشريم", server: "https://server7.mp3quran.net/shur/", free: false },
+            { name: "إدريس أبكر", server: "https://server6.mp3quran.net/abkr/", free: false },
+            { name: "خالد الجليل", server: "https://server10.mp3quran.net/jleel/", free: false },
+            { name: "بندر بليلة", server: "https://server6.mp3quran.net/balilah/", free: false },
+            { name: "عبدالله عواد الجهني", server: "https://server13.mp3quran.net/jhn/", free: false },
+            { name: "صلاح بو خاطر", server: "https://server8.mp3quran.net/bu_khtr/", free: false },
+            { name: "محمد أيوب", server: "https://server8.mp3quran.net/ayyub/", free: false },
+            { name: "علي جابر", server: "https://server11.mp3quran.net/a_jbr/", free: false },
+            { name: "هزاع البلوشي", server: "https://server11.mp3quran.net/hazza/", free: false },
+            { name: "رعد محمد الكردي", server: "https://server6.mp3quran.net/kurdi/", free: false },
+            { name: "بيشەوا قادر الكردي", server: "https://server16.mp3quran.net/peshawa/Rewayat-Hafs-A-n-Assem/", free: false },
+            { name: "إسلام صبحي", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/", free: false },
+            { name: "أحمد النفيس", server: "https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/", free: false },
+            { name: "بدر التركي", server: "https://server10.mp3quran.net/bader/Rewayat-Hafs-A-n-Assem/", free: false },
+            { name: "وديع اليمني", server: "https://server6.mp3quran.net/wdee3/", free: false },
+            { name: "منصور السالمي", server: "https://server14.mp3quran.net/mansor/", free: false },
+            { name: "نايف الفيصل", server: "https://server6.mp3quran.net/naif/", free: false },
+            { name: "أبو بكر الشاطري", server: "https://server11.mp3quran.net/shatri/", free: false },
+            { name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/", free: false },
+            { name: "توفيق الصايغ", server: "https://server6.mp3quran.net/twfeeq/", free: false },
+            { name: "هاني الرفاعي", server: "https://server8.mp3quran.net/hani/", free: false },
+            { name: "مصطفى إسماعيل", server: "https://server8.mp3quran.net/mustafa/", free: false },
+            { name: "محمود علي البنا", server: "https://server8.mp3quran.net/bna/", free: false },
+            { name: "محمد الطبلاوي", server: "https://server12.mp3quran.net/tblawi/", free: false },
+            { name: "عبدالرشيد صوفي", server: "https://server16.mp3quran.net/soufi/Rewayat-Hafs-A-n-Assem/", free: false },
+            { name: "عبدالله بصفر", server: "https://server6.mp3quran.net/bsfr/", free: false },
+            { name: "عبدالله خياط", server: "https://server12.mp3quran.net/kyat/", free: false },
+            { name: "علي الحذيفي", server: "https://server9.mp3quran.net/hthfi/", free: false },
+            { name: "إبراهيم الأخضر", server: "https://server6.mp3quran.net/akdr/", free: false },
+            { name: "محمد جبريل", server: "https://server8.mp3quran.net/jbrl/", free: false },
+            { name: "خليفة الطنيجي", server: "https://server12.mp3quran.net/tnjy/", free: false },
+            { name: "عمر القزابري", server: "https://server9.mp3quran.net/kazabri/", free: false },
+            { name: "العيون الكوشي", server: "https://server11.mp3quran.net/koshi/", free: false },
+            { name: "ياسين الجزائري", server: "https://server11.mp3quran.net/qari/", free: false },
+            { name: "زين محمد أحمد", server: "https://server9.mp3quran.net/zain/", free: false },
+            { name: "نورين محمد صديق", server: "https://server16.mp3quran.net/nourin_siddig/Rewayat-Aldori-A-n-Abi-Amr/", free: false },
+            { name: "صلاح البدير", server: "https://server6.mp3quran.net/s_bud/", free: false },
+            { name: "صلاح الهاشم", server: "https://server12.mp3quran.net/salah_hashim_m/", free: false },
+            { name: "عادل الكلباني", server: "https://server8.mp3quran.net/a_klb/", free: false },
+            { name: "عبدالمحسن القاسم", server: "https://server8.mp3quran.net/qasm/", free: false },
+            { name: "عبدالبارئ الثبيتي", server: "https://server6.mp3quran.net/thubti/", free: false },
+            { name: "عبدالودود حنيف", server: "https://server8.mp3quran.net/wdod/", free: false },
+            { name: "ماجد الزامل", server: "https://server9.mp3quran.net/zaml/", free: false },
+            { name: "حاتم فريد الواعر", server: "https://server11.mp3quran.net/hatem/", free: false },
+            { name: "خالد القحطاني", server: "https://server10.mp3quran.net/qht/", free: false },
+            { name: "سهل ياسين", server: "https://server6.mp3quran.net/shl/", free: false },
+            { name: "زكي داغستاني", server: "https://server9.mp3quran.net/zaki/", free: false }
+        ];
+
+        function switchMainSection(sectionName) {
+            const isTexts = sectionName === 'texts';
+            document.getElementById('textsSection').classList.toggle('active-view', isTexts);
+            document.getElementById('recitersSection').classList.toggle('active-view', !isTexts);
+            document.getElementById('tabTexts').classList.toggle('active', isTexts);
+            document.getElementById('tabReciters').classList.toggle('active', !isTexts);
+        }
+
+        function toArabicDigits(num) {
+            return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+
+        function formatSurahCode(num) {
+            return String(num).padStart(3, '0') + '.mp3';
+        }
+
+        function verifyProCode() {
+            const input = document.getElementById('proCodeInput').value.trim();
+            const errorEl = document.getElementById('codeError');
+
+            if (input === PRO_ACTIVATION_CODE) {
+                isProUnlocked = true;
+                localStorage.setItem('chiragay_pro_status', 'unlocked');
+                errorEl.style.display = 'none';
+                closeProModal();
+                updateProUI();
+                renderReciters();
+                alert("🎉 پیرۆزە! وەشانی Pro بە سەرکەوتوویی چالاک کرا.");
+            } else {
+                errorEl.style.display = 'block';
+            }
+        }
+
+        function updateProUI() {
+            const proBtn = document.getElementById('proHeaderBtn');
+            if (isProUnlocked) {
+                proBtn.innerHTML = "✨ ئەندامی Pro چالاکە";
+                proBtn.classList.add('active-pro');
+                proBtn.onclick = null;
+            }
+        }
+
+        function openProModal() {
+            if (isProUnlocked) return;
+            document.getElementById('proCodeInput').value = '';
+            document.getElementById('codeError').style.display = 'none';
+            document.getElementById('proModal').classList.add('open');
+        }
+
+        function closeProModal() {
+            document.getElementById('proModal').classList.remove('open');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.innerHTML = '🌙 دۆخی تاریک';
+                localStorage.setItem('chiragay_theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.innerHTML = '☀️ دۆخی ڕووناک';
+                localStorage.setItem('chiragay_theme', 'dark');
+            }
+        }
+
+        if (localStorage.getItem('chiragay_theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            document.getElementById('themeBtn').innerHTML = '☀️ دۆخی ڕووناک';
+        }
+
+        function selectFont(index) {
+            const fontObj = fonts[index];
+            if (fontObj.pro && !isProUnlocked) {
+                openProModal();
+                return;
+            }
+            document.documentElement.style.setProperty('--quran-font', fontObj.css);
+            document.querySelectorAll('.font-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === index);
+            });
+        }
+
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(46, Math.max(20, currentFontSize + delta));
+            document.documentElement.style.setProperty('--quran-size', currentFontSize + 'px');
+            document.getElementById('fontSizeLabel').textContent = currentFontSize + 'px';
+        }
+
+        async function fetchSurahs() {
+            try {
+                const res = await fetch('https://api.alquran.cloud/v1/surah');
+                const data = await res.json();
+                allSurahs = data.data;
+                renderSurahs(allSurahs);
+                loadSurahText(1);
+            } catch (e) {
+                document.getElementById('surahList').innerHTML = '<div class="loader">تکایە هێڵی ئینتەرنێت بپشکنە.</div>';
+            }
+        }
+
+        function renderSurahs(list) {
+            const container = document.getElementById('surahList');
+            document.getElementById('surahCountBadge').textContent = `${toArabicDigits(list.length)} سوڕەت`;
+            container.innerHTML = list.map(s => `
+                <div class="list-item ${s.number === selectedSurahNumber ? 'selected' : ''}" onclick="selectSurah(${s.number})">
+                    <div class="item-right">
+                        <div class="islamic-num"><span>${toArabicDigits(s.number)}</span></div>
+                        <div>
+                            <div class="item-title">${s.name}</div>
+                            <div class="sub-info">${s.revelationType === 'Meccan' ? 'مەککییە' : 'مەدەنییە'} • ${toArabicDigits(s.numberOfAyahs)} ئایەت</div>
+                        </div>
+                    </div>
+                    <span class="sub-info" style="font-size:0.75rem;">${s.englishName}</span>
+                </div>
+            `).join('');
+        }
+
+        function filterSurahs() {
+            const q = document.getElementById('surahSearch').value.trim().toLowerCase();
+            const filtered = allSurahs.filter(s => 
+                s.name.includes(q) || 
+                s.englishName.toLowerCase().includes(q) || 
+                String(s.number) === q
+            );
+            renderSurahs(filtered);
+        }
+
+        async function selectSurah(num) {
+            selectedSurahNumber = num;
+            filterSurahs();
+            await loadSurahText(num);
+            updateAudioSource(true);
+        }
+
+        async function loadSurahText(num) {
+            const textBox = document.getElementById('quranTextContainer');
+            textBox.innerHTML = '<div class="loader">دەقی سوڕەت بار دەکرێت...</div>';
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+                const data = await res.json();
+                const surah = data.data;
+
+                document.getElementById('currentSurahTitle').textContent = surah.name;
+                document.getElementById('currentSurahMeta').textContent = 
+                    `سوڕەتی ژمارە ${toArabicDigits(surah.number)} • ${surah.revelationType === 'Meccan' ? 'مەککییە' : 'مەدەنییە'} • ${toArabicDigits(surah.numberOfAyahs)} ئایەت`;
+                document.getElementById('playerSurahName').textContent = surah.name;
+
+                document.getElementById('bismillahBox').style.display = (num === 9 || num === 1) ? 'none' : 'block';
+
+                const ayahsHtml = surah.ayahs.map(a => {
+                    return `${a.text} <span class="ayah-end">﴿${toArabicDigits(a.numberInSurah)}﴾</span>`;
+                }).join(' ');
+
+                textBox.innerHTML = ayahsHtml;
+            } catch (e) {
+                textBox.innerHTML = '<div class="loader">کێشە لە هێنانی دەقەکە ڕوویدا.</div>';
+            }
+        }
+
+        function renderReciters(list = reciters) {
+            const container = document.getElementById('reciterList');
+            container.innerHTML = list.map(r => {
+                const realIndex = reciters.indexOf(r);
+                const isLocked = !r.free && !isProUnlocked;
+                return `
+                    <div class="list-item ${realIndex === selectedReciterIndex ? 'selected' : ''}" onclick="selectReciter(${realIndex})">
+                        <div class="item-right">
+                            <div class="islamic-num"><span>${toArabicDigits(realIndex + 1)}</span></div>
+                            <div>
+                                <div class="item-title">${r.name}</div>
+                                <div class="sub-info">${r.free ? 'خۆڕایی' : 'تایبەتی Pro'}</div>
+                            </div>
+                        </div>
+                        ${r.free 
+                            ? '<span class="badge badge-free">FREE</span>' 
+                            : (isLocked ? '<span class="badge badge-pro">🔒 PRO</span>' : '<span class="badge badge-pro">PRO</span>')
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterReciters() {
+            const q = document.getElementById('reciterSearch').value.trim().toLowerCase();
+            const filtered = reciters.filter(r => r.name.toLowerCase().includes(q));
+            renderReciters(filtered);
+        }
+
+        function selectReciter(index) {
+            const r = reciters[index];
+            if (!r.free && !isProUnlocked) {
+                openProModal();
+                return;
+            }
+            selectedReciterIndex = index;
+            filterReciters();
+            updateAudioSource(true);
+        }
+
+        function updateAudioSource(autoplay = false) {
+            const r = reciters[selectedReciterIndex];
+            const audio = document.getElementById('quranAudio');
+            document.getElementById('playerReciterName').textContent = r.name;
+            audio.src = r.server + formatSurahCode(selectedSurahNumber);
+            if (autoplay) {
+                audio.play().catch(() => {});
+            }
+        }
+
+        updateProUI();
+        renderReciters();
+        fetchSurahs();
+        updateAudioSource(false);
+    </script>
+</body>
+</html>
